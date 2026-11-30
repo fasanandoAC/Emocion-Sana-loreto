@@ -3935,9 +3935,6 @@
   .section-title {
     font-size: 1.5rem;
   }
-  .card-revealed-label {
-    display: none;
-  }
   .breathing-visual-wrap {
     width: 190px;
     height: 190px;
@@ -3955,14 +3952,5 @@
   }
   .breathing-countdown {
     font-size: 1.8rem;
-  }
-  .emotions-compass-grid {
-    grid-template-columns: 1fr;
-  }
-  .stop-steps-grid {
-    grid-template-columns: 1fr;
-  }
-  .grounding-steps-grid {
-    grid-template-columns: 1fr;
   }
 }
