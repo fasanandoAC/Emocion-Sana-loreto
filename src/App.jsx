@@ -16,6 +16,9 @@ import imgCieloEstrellado from './assets/cielo-estrellado.jpg';
 import imgAtardecerRioAmazonas from './assets/atardecer-rio-amazonas.jpg';
 
 export default function App() {
+  // Estado para el menú responsive móvil
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
   // Estado para el semáforo / selector de emociones
   const [selectedMood, setSelectedMood] = useState(null);
 
@@ -56,6 +59,33 @@ export default function App() {
     window.addEventListener('click', handleGlobalClick);
     return () => window.removeEventListener('click', handleGlobalClick);
   }, []);
+
+  // Cerrar menú responsive al presionar Escape
+  useEffect(() => {
+    const handleEscape = (e) => {
+      if (e.key === 'Escape') setIsMobileMenuOpen(false);
+    };
+    window.addEventListener('keydown', handleEscape);
+    return () => window.removeEventListener('keydown', handleEscape);
+  }, []);
+
+  // Secciones para la navegación
+  const navSections = [
+    { href: '#inicio', label: 'Inicio', icon: '🏠' },
+    { href: '#brujula-emocional', label: 'Emociones', icon: '🧭' },
+    { href: '#espacio-creativo', label: 'Creatividad', icon: '🎨' },
+    { href: '#muro-de-dibujos', label: 'Muro', icon: '🖌️' },
+    { href: '#cuestionario', label: 'Test', icon: '📝' },
+    { href: '#juegos', label: 'Juegos', icon: '🎮' },
+    { href: '#herramientas-emocionales', label: 'Herramientas', icon: '🛠️' },
+    { href: '#espacio-emocional', label: 'Calma', icon: '🌿' },
+    { href: '#reflexion-personal', label: 'Reflexión', icon: '💭' },
+    { href: '#consejos', label: 'Consejos', icon: '💡' },
+    { href: '#consecuencias', label: 'Consciencia', icon: '⚠️' },
+    { href: '#biblioteca', label: 'Biblioteca', icon: '📚' },
+    { href: '#creadoras', label: 'Creadoras', icon: '👭' },
+    { href: '#ayuda', label: 'Ayuda', icon: '🆘' },
+  ];
 
   // Control del temporizador de respiración con campanillas zen
   useEffect(() => {
@@ -312,16 +342,16 @@ Claves para cuidarte:
       <div className="bg-glow-orb orb-2"></div>
       <div className="bg-glow-orb orb-3"></div>
 
-      {/* NAVBAR */}
+      {/* NAVBAR RESPONSIVE */}
       <header className="navbar">
         <div className="nav-top-row">
-          <div className="nav-brand">
+          <a href="#inicio" className="nav-brand" onClick={() => setIsMobileMenuOpen(false)}>
             <div className="brand-icon-box">🧠</div>
             <div className="brand-text-group">
               <span className="brand-text">Emoción Sana Loreto</span>
               <span className="brand-tagline">Salud Mental & Emocional · Loreto</span>
             </div>
-          </div>
+          </a>
 
           <div className="nav-top-actions">
             {/* Ajustes de Sonido en la parte superior junto a Línea 113 */}
@@ -331,29 +361,74 @@ Claves para cuidarte:
             <a href="tel:113" className="nav-emergency-btn" title="Llamar gratis a Línea 113 opción 5">
               <span>🚨</span>
               <span className="emergency-label">Línea 113 (Opción 5)</span>
+              <span className="emergency-label-short">113 (Op. 5)</span>
             </a>
+
+            {/* Botón Menú Hamburguesa para Móvil y Tablet */}
+            <button
+              type="button"
+              className={`nav-mobile-toggle-btn ${isMobileMenuOpen ? 'active' : ''}`}
+              onClick={() => {
+                playClickSound();
+                setIsMobileMenuOpen(!isMobileMenuOpen);
+              }}
+              aria-label={isMobileMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
+              title="Menú de Secciones"
+            >
+              <span className="toggle-icon">{isMobileMenuOpen ? '✕' : '☰'}</span>
+              <span className="toggle-text">{isMobileMenuOpen ? 'Cerrar' : 'Menú'}</span>
+            </button>
           </div>
         </div>
 
-        {/* Barra de navegación pequeña y compacta para alcanzar todo el espacio */}
-        <nav className="nav-compact-bar" aria-label="Navegación principal del sitio">
+        {/* Barra de píldoras compacta (en móvil se desplaza en 1 sola fila sin amontonarse) */}
+        <nav className="nav-compact-bar" aria-label="Navegación rápida de secciones">
           <ul className="nav-links-compact">
-            <li><a href="#inicio">🏠 Inicio</a></li>
-            <li><a href="#brujula-emocional">🧭 Emociones</a></li>
-            <li><a href="#espacio-creativo">🎨 Creatividad</a></li>
-            <li><a href="#muro-de-dibujos">🖌️ Muro</a></li>
-            <li><a href="#cuestionario">📝 Test</a></li>
-            <li><a href="#juegos">🎮 Juegos</a></li>
-            <li><a href="#herramientas-emocionales">🛠️ Herramientas</a></li>
-            <li><a href="#espacio-emocional">🌿 Calma</a></li>
-            <li><a href="#reflexion-personal">💭 Reflexión</a></li>
-            <li><a href="#consejos">💡 Consejos</a></li>
-            <li><a href="#consecuencias">⚠️ Consciencia</a></li>
-            <li><a href="#biblioteca">📚 Biblioteca</a></li>
-            <li><a href="#creadoras">👭 Creadoras</a></li>
-            <li><a href="#ayuda">🆘 Ayuda</a></li>
+            {navSections.map((item) => (
+              <li key={item.href}>
+                <a href={item.href} onClick={() => setIsMobileMenuOpen(false)}>
+                  <span>{item.icon}</span>
+                  <span>{item.label}</span>
+                </a>
+              </li>
+            ))}
           </ul>
         </nav>
+
+        {/* Menú Desplegable Móvil Completo */}
+        {isMobileMenuOpen && (
+          <div className="mobile-menu-drawer">
+            <div className="mobile-menu-header">
+              <span className="mobile-menu-title">🌸 Secciones de la Plataforma</span>
+              <button 
+                type="button" 
+                className="mobile-menu-close-btn"
+                onClick={() => setIsMobileMenuOpen(false)}
+                aria-label="Cerrar menú"
+              >
+                ✕
+              </button>
+            </div>
+            <div className="mobile-menu-grid">
+              {navSections.map((item) => (
+                <a 
+                  key={item.href} 
+                  href={item.href}
+                  className="mobile-menu-item"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                >
+                  <span className="mobile-item-icon">{item.icon}</span>
+                  <span className="mobile-item-text">{item.label}</span>
+                </a>
+              ))}
+            </div>
+            <div className="mobile-menu-footer">
+              <a href="tel:113" className="mobile-emergency-call" onClick={() => setIsMobileMenuOpen(false)}>
+                <span>🚨</span> Llamar a Línea 113 (Opción 5) · Gratuito y Confidencial
+              </a>
+            </div>
+          </div>
+        )}
       </header>
 
       {/* HERO SECTION */}
