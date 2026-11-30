@@ -419,6 +419,9 @@ Claves para cuidarte:
               ))}
             </div>
             <div className="site-menu-footer">
+              <div className="site-menu-mobile-actions">
+                <SoundBar />
+              </div>
               <a href="tel:113" className="site-emergency-call" onClick={() => setIsMenuOpen(false)}>
                 <span>🚨</span> Línea 113 (Opción 5) · Orientación Gratuita y Confidencial 24/7
               </a>

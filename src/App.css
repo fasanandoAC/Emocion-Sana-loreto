@@ -539,6 +539,10 @@
   border-top: 1.5px solid var(--lila-claro);
 }
 
+.site-menu-mobile-actions {
+  display: none;
+}
+
 .site-emergency-call {
   display: flex;
   align-items: center;
@@ -3314,11 +3318,22 @@
     gap: 0.35rem;
   }
 
-  .nav-sound-btn,
-  .nav-emergency-btn,
+  /* Header limpio en móvil: solo marca + botón Menú */
+  .nav-top-actions .nav-sound-settings-wrapper,
+  .nav-top-actions .nav-emergency-btn {
+    display: none;
+  }
+
+  .site-menu-mobile-actions {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 0.75rem;
+  }
+
   .nav-menu-toggle-btn {
-    height: 34px;
-    font-size: 0.78rem;
+    height: 36px;
+    font-size: 0.82rem;
+    padding: 0 0.9rem;
   }
 
   /* Reducir fatiga visual y carga cognitiva en móvil */
@@ -3514,9 +3529,34 @@
     width: 100%;
     min-width: 0;
   }
-  .notes-board-grid {
-    grid-template-columns: 1fr;
-    gap: 1.25rem;
+  /* Carruseles horizontales en cards repetitivos para vista móvil */
+  .library-grid,
+  .tips-grid-layout,
+  .consequences-grid,
+  .pillars-grid,
+  .notes-board-grid,
+  .artworks-gallery-grid,
+  .help-channels-grid {
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 1rem;
+    padding: 0.25rem 0.25rem 1rem;
+    scrollbar-width: thin;
+  }
+
+  .library-grid > *,
+  .tips-grid-layout > *,
+  .consequences-grid > *,
+  .pillars-grid > *,
+  .notes-board-grid > *,
+  .artworks-gallery-grid > *,
+  .help-channels-grid > * {
+    flex: 0 0 82%;
+    scroll-snap-align: start;
+    min-width: 0;
   }
   .sticky-note-card {
     padding: 1.8rem 1.25rem 1.25rem;
