@@ -225,9 +225,9 @@ export default function CreativeSpace() {
         /* Pizarra de Dibujo Zen */
         <div className="zen-canvas-container">
           <div className="canvas-toolbar">
-            <div className="toolbar-item">
+            <div className="toolbar-item" style={{ flexWrap: 'wrap' }}>
               <span style={{ fontWeight: 800, color: 'var(--texto-secundario)', fontSize: '0.9rem' }}>Color del trazo:</span>
-              <div style={{ display: 'flex', gap: '0.4rem' }}>
+              <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
                 {[
                   { name: 'Rosado', hex: '#ec4899' },
                   { name: 'Lila', hex: '#a855f7' },

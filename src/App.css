@@ -3255,10 +3255,11 @@
 
 /* =========================================================
    REGLAS RESPONSIVE COMPLETAS Y MULTI-PANTALLA
+   Adaptabilidad total para celulares, tablets y escritorios
    ========================================================= */
 @media (max-width: 1024px) {
   .hero-title {
-    font-size: clamp(2.5rem, 5.5vw, 3.6rem);
+    font-size: clamp(2.3rem, 5.5vw, 3.4rem);
   }
   .hero-subtitle {
     font-size: 1.35rem;
@@ -3266,6 +3267,7 @@
   .hero-banner-visual,
   .ambiance-display {
     grid-template-columns: 1fr;
+    gap: 1.8rem;
   }
 }
 
@@ -3319,88 +3321,555 @@
     font-size: 0.78rem;
   }
 
+  /* Menú Desplegable adaptable en móvil */
   .site-menu-dropdown {
     top: calc(100% + 6px);
     left: 10px;
     right: 10px;
     width: auto;
     max-width: calc(100vw - 20px);
-    padding: 1rem;
+    max-height: calc(85vh - 65px);
+    padding: 1.1rem 0.9rem;
+    border-radius: 20px;
   }
 
+  /* Hero Section */
   .hero-section {
     padding: 2.2rem 0.85rem 1.8rem;
   }
   .hero-pill-badge {
     font-size: 0.78rem;
     padding: 0.35rem 0.9rem;
-    max-width: 95%;
+    max-width: 96%;
+  }
+  .creators-pill-badge {
+    font-size: 0.8rem;
+    padding: 0.35rem 0.85rem;
+    max-width: 96%;
   }
   .hero-title {
-    font-size: clamp(2rem, 7.5vw, 2.7rem);
+    font-size: clamp(1.95rem, 7vw, 2.6rem);
     letter-spacing: -0.8px;
     line-height: 1.15;
+    word-break: break-word;
   }
   .hero-subtitle {
     font-size: clamp(0.95rem, 3.5vw, 1.15rem);
     line-height: 1.45;
+    margin-bottom: 1.8rem;
+    padding: 0;
+  }
+  .hero-banner-visual {
+    gap: 1.5rem;
+  }
+  .hero-img-wrap img {
+    height: 240px;
+  }
+  .hero-img-badge {
+    font-size: 0.78rem;
+    padding: 0.4rem 0.85rem;
+    bottom: 0.75rem;
+    left: 0.75rem;
   }
   .motivational-card {
-    padding: 1.5rem 1rem;
+    padding: 1.4rem 1rem;
+    border-radius: 22px;
   }
   .motivational-quote {
     font-size: 1.05rem;
     line-height: 1.5;
   }
+
+  /* Secciones comunes */
+  .content-section {
+    padding: 2.2rem 0.85rem;
+  }
+  .section-header {
+    margin-bottom: 1.8rem;
+  }
+  .section-tag {
+    font-size: 0.78rem;
+    padding: 0.35rem 0.9rem;
+  }
   .section-title {
-    font-size: clamp(1.75rem, 6vw, 2.2rem);
+    font-size: clamp(1.6rem, 5.5vw, 2.1rem);
+    line-height: 1.25;
   }
   .section-description {
     font-size: 0.92rem;
     line-height: 1.5;
   }
-  .content-section {
-    padding: 2.5rem 0.85rem;
+
+  /* Espacio de Calma y Ambientes */
+  .ambiance-display {
+    gap: 1.5rem;
   }
-  .breathing-container {
-    padding: 2rem 0.85rem;
-  }
-  .breathing-visual-wrap {
-    width: 220px;
+  .ambiance-image-box img {
     height: 220px;
   }
-  .modal-content {
-    padding: 1.5rem 1rem;
-    max-height: 90vh;
-    width: 95%;
+  .ambiance-title {
+    font-size: 1.4rem;
   }
-  .sound-top-popover {
-    position: fixed;
-    top: 60px;
-    left: 12px;
-    right: 12px;
-    width: auto;
-    max-width: calc(100vw - 24px);
-    z-index: 1300;
+  .ambiance-desc {
+    font-size: 0.95rem;
+  }
+  .ambiance-affirmation {
+    font-size: 0.9rem;
+    padding: 0.85rem 1rem;
+  }
+  .thought-release-section {
+    padding: 1.5rem 1rem;
+    border-radius: 24px;
+    margin-bottom: 2.5rem;
+  }
+  .thought-textarea {
+    padding: 0.9rem 1rem;
+    font-size: 0.95rem;
+    min-height: 100px;
+  }
+  .grounding-activity-card {
+    padding: 1.5rem 1rem;
+    border-radius: 24px;
+    margin-bottom: 2.5rem;
+  }
+  .grounding-steps-grid {
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 0.65rem;
+  }
+  .grounding-step-box {
+    padding: 1rem 0.6rem;
+  }
+  .grounding-step-num {
+    font-size: 1.8rem;
+  }
+  .grounding-step-title {
+    font-size: 0.95rem;
+  }
+
+  /* Respiración Guiada Consciente */
+  .breathing-container {
+    padding: 1.8rem 0.85rem;
+    border-radius: 24px;
+  }
+  .breathing-visual-wrap {
+    width: 210px;
+    height: 210px;
+    margin: 1.5rem 0;
+  }
+  .breathing-circle-glow {
+    width: 170px;
+    height: 170px;
+  }
+  .breathing-circle-core {
+    width: 150px;
+    height: 150px;
+  }
+  .breathing-phase-text {
+    font-size: 1.35rem;
+  }
+  .breathing-countdown {
+    font-size: 2.2rem;
+  }
+
+  /* Espacio Creativo */
+  .creative-tabs-nav {
+    gap: 0.45rem;
+    margin-top: 1.2rem;
   }
   .creative-tab-btn,
   .ambiance-btn,
   .filter-tab {
     flex: 1 1 120px;
     font-size: 0.82rem;
-    padding: 0.5rem 0.8rem;
+    padding: 0.45rem 0.75rem;
     height: auto;
     min-height: 40px;
   }
+  .add-note-card {
+    padding: 1.4rem 1rem;
+    border-radius: 22px;
+  }
+  .note-textarea {
+    padding: 0.9rem 1rem;
+    font-size: 0.95rem;
+    min-height: 90px;
+  }
+  .note-controls-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+  .note-author-input {
+    width: 100%;
+    min-width: 0;
+  }
+  .notes-board-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  .sticky-note-card {
+    padding: 1.8rem 1.25rem 1.25rem;
+    min-height: 160px;
+  }
+  .zen-canvas-container {
+    padding: 1.25rem 0.85rem;
+    border-radius: 22px;
+  }
+  .canvas-toolbar {
+    padding: 0.75rem 0.85rem;
+    gap: 0.75rem;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  /* Muro de Dibujos Comunitario */
+  .drawing-pad-card {
+    padding: 1.25rem 0.85rem;
+    border-radius: 22px;
+  }
+  .canvas-header-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+  .canvas-header-actions {
+    justify-content: center;
+    gap: 0.4rem;
+  }
+  .tool-mode-btn {
+    padding: 0.35rem 0.75rem;
+    font-size: 0.78rem;
+  }
+  .canvas-tools-palette {
+    padding: 0.75rem 0.85rem;
+  }
+  .brush-controls-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+  .canvas-frame {
+    width: 100%;
+  }
+  .art-drawing-board {
+    width: 100%;
+    height: auto;
+  }
+  .publish-inputs-row {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+  .artworks-gallery-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  /* Brújula de Emociones */
+  .emotion-detail-card {
+    padding: 1.4rem 1rem;
+    border-radius: 22px;
+  }
+  .detail-header-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+  }
+  .detail-body-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .detail-item-box {
+    padding: 1.1rem;
+  }
+
+  /* Cuestionario de Autoevaluación */
+  .quiz-container-card {
+    padding: 1.5rem 1rem;
+    border-radius: 24px;
+  }
+  .quiz-question-title {
+    font-size: 1.25rem;
+    margin-bottom: 1.2rem;
+  }
+  .quiz-option-btn {
+    padding: 0.85rem 1rem;
+    gap: 0.75rem;
+  }
+  .option-indicator {
+    width: 32px;
+    height: 32px;
+    font-size: 0.85rem;
+  }
+  .option-text {
+    font-size: 0.95rem;
+  }
+  .quiz-result-title {
+    font-size: 1.5rem;
+  }
+  .quiz-result-summary {
+    font-size: 1rem;
+  }
+  .quiz-tips-box {
+    padding: 1.2rem 1rem;
+  }
+
+  /* Juegos Cute */
+  .cute-game-container {
+    padding: 1.4rem 0.85rem;
+    border-radius: 24px;
+  }
+  .game-stats-bar {
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: center;
+    padding: 0.75rem 1rem;
+    font-size: 0.82rem;
+    border-radius: 18px;
+    margin-bottom: 1.2rem;
+  }
+  .memory-cards-grid {
+    gap: 0.55rem;
+  }
+  .memory-card-front,
+  .memory-card-back {
+    border-radius: 14px;
+  }
+  .card-mystery-icon,
+  .card-revealed-icon {
+    font-size: 1.6rem;
+  }
+  .card-revealed-label {
+    font-size: 0.62rem;
+    line-height: 1.1;
+  }
+  .bubbles-interactive-field {
+    gap: 0.75rem;
+    padding: 0.8rem 0;
+  }
+  .stress-bubble-btn {
+    padding: 0.8rem 1.1rem;
+    font-size: 0.92rem;
+  }
+  .bunny-arcade-arena {
+    height: 260px;
+  }
+  .bunny-start-overlay {
+    padding: 1rem;
+  }
+  .bunny-overlay-badge {
+    font-size: 1.15rem;
+  }
+  .bunny-controls-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.45rem;
+    margin-top: 0.9rem;
+  }
+  .bunny-mouse-hint {
+    grid-column: 1 / -1;
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+    font-size: 0.76rem;
+    padding: 0.4rem 0.7rem;
+  }
+  .wheel-spin-wrapper {
+    width: 220px;
+    height: 220px;
+  }
+  .wheel-segment {
+    font-size: 1.5rem;
+    width: 34px;
+    height: 34px;
+  }
+  .seg-1 { top: 8px; left: 93px; }
+  .seg-2 { top: 45px; right: 18px; }
+  .seg-3 { bottom: 45px; right: 18px; }
+  .seg-4 { bottom: 8px; left: 93px; }
+  .seg-5 { bottom: 45px; left: 18px; }
+  .seg-6 { top: 45px; left: 18px; }
+  .wheel-result-card {
+    padding: 1.2rem 1rem;
+  }
+
+  /* Herramientas Emocionales */
+  .tool-card-display {
+    padding: 1.5rem 1rem;
+    border-radius: 24px;
+  }
+  .tool-content-title {
+    font-size: 1.45rem;
+  }
+  .stop-steps-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.65rem;
+  }
+  .stop-step-card {
+    padding: 1.1rem 0.75rem;
+  }
+  .stop-letter {
+    font-size: 2.2rem;
+  }
+  .stop-name {
+    font-size: 0.92rem;
+  }
+  .mariposa-steps-wrap {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+  .mariposa-visual-box {
+    padding: 1.4rem 1rem;
+  }
+  .reframe-comparison-row {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+  }
+  .thought-arrow {
+    transform: rotate(90deg);
+    margin: 0.2rem auto;
+    display: block;
+    text-align: center;
+  }
+  .thought-toxic-box,
+  .thought-realistic-box {
+    padding: 1.1rem;
+  }
+  .rule-90-card {
+    padding: 1.4rem 1rem;
+  }
+
+  /* Diario de Reflexión */
+  .reflection-card-container {
+    padding: 1.5rem 1rem;
+    border-radius: 24px;
+  }
+  .reflection-icon {
+    font-size: 2rem;
+  }
+  .reflection-prompt-question {
+    font-size: 1.25rem;
+  }
+  .reflection-textarea {
+    padding: 0.9rem 1rem;
+    font-size: 0.95rem;
+    min-height: 110px;
+  }
+  .reflection-feeling-pill {
+    font-size: 0.82rem;
+    padding: 0.45rem 0.9rem;
+  }
+  .reflection-saved-alert {
+    padding: 1rem;
+    gap: 0.8rem;
+  }
+
+  /* Consejos y Consecuencias */
+  .tips-grid-layout {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+  .tip-card-item {
+    padding: 1.5rem 1.2rem;
+  }
+  .tip-icon-bubble {
+    width: 50px;
+    height: 50px;
+    font-size: 1.6rem;
+  }
+  .tip-title {
+    font-size: 1.2rem;
+  }
+  .consequences-grid {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+  .consequence-card {
+    padding: 1.5rem 1.2rem;
+  }
+  .consequence-area-title {
+    font-size: 1.2rem;
+  }
+  .consequence-hope-banner {
+    padding: 1.8rem 1rem;
+  }
+
+  /* Biblioteca y Pilares */
   .library-grid {
     grid-template-columns: 1fr;
     gap: 1.25rem;
   }
-  .help-channel-grid {
+  .pillars-grid {
     grid-template-columns: 1fr;
+    gap: 1.25rem;
   }
-  .bunny-arcade-arena {
-    height: 300px;
+  .pillar-card {
+    padding: 1.8rem 1.2rem;
+  }
+
+  /* Creadoras y Ayuda */
+  .creators-card {
+    padding: 1.5rem 1rem;
+  }
+  .creators-avatar-row {
+    gap: 0.75rem;
+  }
+  .creator-profile {
+    min-width: 140px;
+    width: 100%;
+    max-width: 100%;
+    padding: 1rem;
+  }
+  .help-section-card {
+    padding: 2rem 1rem;
+    border-radius: 28px;
+  }
+  .help-channels-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin: 1.6rem 0;
+  }
+  .help-channel-box {
+    padding: 1.4rem 1rem;
+  }
+  .help-channel-number {
+    font-size: 1.8rem;
+  }
+  .footer-inner {
+    padding: 0 0.5rem;
+    gap: 1rem;
+  }
+  .footer-quote {
+    font-size: 1.05rem;
+  }
+
+  /* Modales y Ajustes de Sonido */
+  .modal-overlay {
+    padding: 0.65rem;
+  }
+  .modal-content {
+    padding: 1.5rem 1rem;
+    max-height: 90vh;
+    width: 95%;
+    border-radius: 20px;
+  }
+  .modal-close-btn {
+    top: 0.75rem;
+    right: 0.75rem;
+    width: 32px;
+    height: 32px;
+    font-size: 1rem;
+  }
+  .sound-top-popover {
+    position: fixed;
+    top: 62px;
+    left: 10px;
+    right: 10px;
+    width: auto;
+    max-width: calc(100vw - 20px);
+    max-height: calc(85vh - 70px);
+    overflow-y: auto;
+    z-index: 1300;
+    border-radius: 20px;
   }
 }
 
@@ -3427,16 +3896,73 @@
   .site-menu-grid {
     grid-template-columns: 1fr;
   }
+
+  /* Brújula de Emociones en pantalla chica */
+  .emotions-compass-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.65rem;
+  }
+  .compass-emoji {
+    font-size: 2rem;
+  }
+  .compass-name {
+    font-size: 0.92rem;
+  }
+  .compass-tag {
+    font-size: 0.72rem;
+  }
 }
 
 @media (max-width: 380px) {
   .brand-text {
-    font-size: 0.92rem;
+    font-size: 0.88rem;
   }
   .nav-menu-toggle-btn .toggle-text {
     display: none;
   }
   .nav-menu-toggle-btn {
     padding: 0 0.5rem;
+  }
+  .nav-sound-btn {
+    padding: 0 0.45rem;
+  }
+  .nav-emergency-btn {
+    padding: 0 0.5rem;
+  }
+  .hero-title {
+    font-size: 1.85rem;
+  }
+  .section-title {
+    font-size: 1.5rem;
+  }
+  .card-revealed-label {
+    display: none;
+  }
+  .breathing-visual-wrap {
+    width: 190px;
+    height: 190px;
+  }
+  .breathing-circle-glow {
+    width: 150px;
+    height: 150px;
+  }
+  .breathing-circle-core {
+    width: 135px;
+    height: 135px;
+  }
+  .breathing-phase-text {
+    font-size: 1.15rem;
+  }
+  .breathing-countdown {
+    font-size: 1.8rem;
+  }
+  .emotions-compass-grid {
+    grid-template-columns: 1fr;
+  }
+  .stop-steps-grid {
+    grid-template-columns: 1fr;
+  }
+  .grounding-steps-grid {
+    grid-template-columns: 1fr;
   }
 }

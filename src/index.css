@@ -52,10 +52,16 @@ html {
   font-family: var(--font-body);
   background-color: var(--lila-fondo);
   color: var(--texto-principal);
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   min-height: 100vh;
+  width: 100%;
+  max-width: 100vw;
   overflow-x: hidden;
   background: 
     radial-gradient(circle at 12% 15%, rgba(244, 114, 182, 0.18) 0%, transparent 40%),
@@ -70,9 +76,23 @@ body {
 
 #root {
   width: 100%;
+  max-width: 100%;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  overflow-x: hidden;
+}
+
+img, canvas, svg, video {
+  max-width: 100%;
+  height: auto;
+}
+
+input, select, textarea {
+  font-family: inherit;
+  font-size: 16px;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -80,6 +100,8 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 700;
   line-height: 1.2;
   color: var(--texto-principal);
+  word-wrap: break-word;
+  overflow-wrap: break-word;
 }
 
 button {
@@ -87,6 +109,8 @@ button {
   cursor: pointer;
   border: none;
   outline: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 

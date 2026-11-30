@@ -164,7 +164,7 @@ export default function MuralDeDibujos() {
             <span style={{ fontWeight: 800, color: 'var(--texto-principal)', fontSize: '1.1rem' }}>
               🎨 Tu Lienzo Creativo
             </span>
-            <div style={{ display: 'flex', gap: '0.6rem' }}>
+            <div className="canvas-header-actions" style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
               <button 
                 type="button"
                 className={`tool-mode-btn ${toolMode === 'brush' ? 'active' : ''}`}
@@ -219,9 +219,9 @@ export default function MuralDeDibujos() {
               </div>
             ) : (
               <div className="brush-controls-row">
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
                   <span style={{ fontSize: '0.88rem', fontWeight: 700, color: 'var(--texto-secundario)' }}>Color:</span>
-                  <div style={{ display: 'flex', gap: '0.4rem' }}>
+                  <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
                     {colors.map((c) => (
                       <button
                         key={c.hex}
