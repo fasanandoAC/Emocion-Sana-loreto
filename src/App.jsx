@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import './App.css';
 import Decorations from './components/Decorations';
 import EmotionalCompass from './components/EmotionalCompass';
@@ -16,8 +16,9 @@ import imgCieloEstrellado from './assets/cielo-estrellado.jpg';
 import imgAtardecerRioAmazonas from './assets/atardecer-rio-amazonas.jpg';
 
 export default function App() {
-  // Estado para el menú responsive móvil
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  // Estado para el menú con todas las secciones (reemplaza la barra en cabecera)
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const menuWrapperRef = useRef(null);
 
   // Estado para el semáforo / selector de emociones
   const [selectedMood, setSelectedMood] = useState(null);
@@ -60,13 +61,22 @@ export default function App() {
     return () => window.removeEventListener('click', handleGlobalClick);
   }, []);
 
-  // Cerrar menú responsive al presionar Escape
+  // Cerrar menú al presionar Escape o hacer clic fuera
   useEffect(() => {
-    const handleEscape = (e) => {
-      if (e.key === 'Escape') setIsMobileMenuOpen(false);
+    const handleClickOutside = (e) => {
+      if (menuWrapperRef.current && !menuWrapperRef.current.contains(e.target)) {
+        setIsMenuOpen(false);
+      }
     };
+    const handleEscape = (e) => {
+      if (e.key === 'Escape') setIsMenuOpen(false);
+    };
+    document.addEventListener('mousedown', handleClickOutside);
     window.addEventListener('keydown', handleEscape);
-    return () => window.removeEventListener('keydown', handleEscape);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      window.removeEventListener('keydown', handleEscape);
+    };
   }, []);
 
   // Secciones para la navegación
@@ -342,10 +352,10 @@ Claves para cuidarte:
       <div className="bg-glow-orb orb-2"></div>
       <div className="bg-glow-orb orb-3"></div>
 
-      {/* NAVBAR RESPONSIVE */}
-      <header className="navbar">
+      {/* NAVBAR MINIMALISTA Y RESPONSIVE (SIN BARRA DE ENLACES EXTERIOR) */}
+      <header className="navbar" ref={menuWrapperRef}>
         <div className="nav-top-row">
-          <a href="#inicio" className="nav-brand" onClick={() => setIsMobileMenuOpen(false)}>
+          <a href="#inicio" className="nav-brand" onClick={() => setIsMenuOpen(false)}>
             <div className="brand-icon-box">🧠</div>
             <div className="brand-text-group">
               <span className="brand-text">Emoción Sana Loreto</span>
@@ -354,7 +364,7 @@ Claves para cuidarte:
           </a>
 
           <div className="nav-top-actions">
-            {/* Ajustes de Sonido en la parte superior junto a Línea 113 */}
+            {/* Ajustes de Sonido */}
             <SoundBar />
 
             {/* Botón de Emergencia Línea 113 */}
@@ -364,67 +374,53 @@ Claves para cuidarte:
               <span className="emergency-label-short">113 (Op. 5)</span>
             </a>
 
-            {/* Botón Menú Hamburguesa para Móvil y Tablet */}
+            {/* Botón Menú Principal (alberga todas las secciones) */}
             <button
               type="button"
-              className={`nav-mobile-toggle-btn ${isMobileMenuOpen ? 'active' : ''}`}
+              className={`nav-menu-toggle-btn ${isMenuOpen ? 'active' : ''}`}
               onClick={() => {
                 playClickSound();
-                setIsMobileMenuOpen(!isMobileMenuOpen);
+                setIsMenuOpen(!isMenuOpen);
               }}
-              aria-label={isMobileMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
-              title="Menú de Secciones"
+              aria-label={isMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
+              title="Menú con todas las secciones"
             >
-              <span className="toggle-icon">{isMobileMenuOpen ? '✕' : '☰'}</span>
-              <span className="toggle-text">{isMobileMenuOpen ? 'Cerrar' : 'Menú'}</span>
+              <span className="toggle-icon">{isMenuOpen ? '✕' : '☰'}</span>
+              <span className="toggle-text">{isMenuOpen ? 'Cerrar' : 'Menú'}</span>
             </button>
           </div>
         </div>
 
-        {/* Barra de píldoras compacta (en móvil se desplaza en 1 sola fila sin amontonarse) */}
-        <nav className="nav-compact-bar" aria-label="Navegación rápida de secciones">
-          <ul className="nav-links-compact">
-            {navSections.map((item) => (
-              <li key={item.href}>
-                <a href={item.href} onClick={() => setIsMobileMenuOpen(false)}>
-                  <span>{item.icon}</span>
-                  <span>{item.label}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        {/* Menú Desplegable Móvil Completo */}
-        {isMobileMenuOpen && (
-          <div className="mobile-menu-drawer">
-            <div className="mobile-menu-header">
-              <span className="mobile-menu-title">🌸 Secciones de la Plataforma</span>
+        {/* Menú Desplegable con todas las secciones de la plataforma */}
+        {isMenuOpen && (
+          <div className="site-menu-dropdown">
+            <div className="site-menu-header">
+              <span className="site-menu-title">🌸 Todas las Secciones y Actividades</span>
               <button 
                 type="button" 
-                className="mobile-menu-close-btn"
-                onClick={() => setIsMobileMenuOpen(false)}
+                className="site-menu-close-btn"
+                onClick={() => setIsMenuOpen(false)}
                 aria-label="Cerrar menú"
               >
                 ✕
               </button>
             </div>
-            <div className="mobile-menu-grid">
+            <div className="site-menu-grid">
               {navSections.map((item) => (
                 <a 
                   key={item.href} 
                   href={item.href}
-                  className="mobile-menu-item"
-                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="site-menu-item"
+                  onClick={() => setIsMenuOpen(false)}
                 >
-                  <span className="mobile-item-icon">{item.icon}</span>
-                  <span className="mobile-item-text">{item.label}</span>
+                  <span className="site-item-icon">{item.icon}</span>
+                  <span className="site-item-text">{item.label}</span>
                 </a>
               ))}
             </div>
-            <div className="mobile-menu-footer">
-              <a href="tel:113" className="mobile-emergency-call" onClick={() => setIsMobileMenuOpen(false)}>
-                <span>🚨</span> Llamar a Línea 113 (Opción 5) · Gratuito y Confidencial
+            <div className="site-menu-footer">
+              <a href="tel:113" className="site-emergency-call" onClick={() => setIsMenuOpen(false)}>
+                <span>🚨</span> Línea 113 (Opción 5) · Orientación Gratuita y Confidencial 24/7
               </a>
             </div>
           </div>
