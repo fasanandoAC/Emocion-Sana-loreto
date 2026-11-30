@@ -3321,6 +3321,17 @@
     font-size: 0.78rem;
   }
 
+  /* Reducir fatiga visual y carga cognitiva en móvil */
+  .cute-decorations-layer {
+    display: none;
+  }
+  .bg-glow-orb {
+    opacity: 0.25;
+  }
+  .site-footer {
+    padding: 2rem 1rem 1.5rem;
+  }
+
   /* Menú Desplegable adaptable en móvil */
   .site-menu-dropdown {
     top: calc(100% + 6px);
@@ -3910,6 +3921,18 @@
   }
   .compass-tag {
     font-size: 0.72rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .emotions-compass-grid,
+  .stop-steps-grid,
+  .grounding-steps-grid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  .bunny-arcade-arena {
+    height: 230px;
   }
 }
 
