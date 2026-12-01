@@ -1,7 +1,14 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 
 export default function EmotionalCompass() {
   const [activeEmotion, setActiveEmotion] = useState(null);
+  const detailRef = useRef(null);
+
+  useEffect(() => {
+    if (activeEmotion && detailRef.current) {
+      detailRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, [activeEmotion]);
 
   const emotionsList = [
     {
@@ -134,7 +141,7 @@ export default function EmotionalCompass() {
 
       {/* Detalle interactivo de la emoción seleccionada */}
       {activeEmotion ? (
-        <div className="emotion-detail-card">
+        <div className="emotion-detail-card" ref={detailRef}>
           <div className="detail-header-row">
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.9rem' }}>
               <span style={{ fontSize: '2.8rem' }}>{activeEmotion.emoji}</span>

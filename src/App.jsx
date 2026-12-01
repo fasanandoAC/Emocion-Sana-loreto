@@ -22,6 +22,13 @@ export default function App() {
 
   // Estado para el semáforo / selector de emociones
   const [selectedMood, setSelectedMood] = useState(null);
+  const moodResponseRef = useRef(null);
+
+  useEffect(() => {
+    if (selectedMood && moodResponseRef.current) {
+      moodResponseRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, [selectedMood]);
 
   // Estado para el ejercicio de respiración guiada
   const [isBreathingActive, setIsBreathingActive] = useState(false);
@@ -786,7 +793,7 @@ Claves para cuidarte:
           </div>
 
           {selectedMood && (
-            <div className="mood-response-box">
+            <div className="mood-response-box" ref={moodResponseRef}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem' }}>
                 <span className="mood-response-badge">Orientación Inmediata</span>
                 <h4 className="mood-response-title">
