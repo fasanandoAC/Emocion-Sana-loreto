@@ -1091,6 +1091,7 @@
   align-items: center;
   box-shadow: var(--shadow-lg);
   text-align: center;
+  overflow: hidden;
 }
 
 .breathing-visual-wrap {
@@ -1148,12 +1149,12 @@
 
 .breathe-inhale .breathing-circle-core,
 .breathe-inhale .breathing-circle-glow {
-  transform: scale(1.3);
+  transform: scale(1.16);
 }
 
 .breathe-hold .breathing-circle-core,
 .breathe-hold .breathing-circle-glow {
-  transform: scale(1.3);
+  transform: scale(1.16);
   box-shadow: 0 0 45px rgba(236, 72, 153, 0.6);
 }
 
