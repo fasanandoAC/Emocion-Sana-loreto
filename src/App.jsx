@@ -22,13 +22,6 @@ export default function App() {
 
   // Estado para el semáforo / selector de emociones
   const [selectedMood, setSelectedMood] = useState(null);
-  const moodResponseRef = useRef(null);
-
-  useEffect(() => {
-    if (selectedMood && moodResponseRef.current) {
-      moodResponseRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }, [selectedMood]);
 
   // Estado para el ejercicio de respiración guiada
   const [isBreathingActive, setIsBreathingActive] = useState(false);
@@ -780,20 +773,45 @@ Claves para cuidarte:
 
           <div className="mood-grid">
             {moods.map((m) => (
-              <button
-                key={m.id}
-                className={`mood-card ${selectedMood?.id === m.id ? 'active' : ''}`}
-                onClick={() => setSelectedMood(m)}
-              >
-                <span className="mood-emoji">{m.emoji}</span>
-                <h4 className="mood-title">{m.title}</h4>
-                <p className="mood-desc">{m.description}</p>
-              </button>
+              <div key={m.id} className="mood-card-wrapper">
+                <button
+                  className={`mood-card ${selectedMood?.id === m.id ? 'active' : ''}`}
+                  onClick={() => setSelectedMood(selectedMood?.id === m.id ? null : m)}
+                >
+                  <span className="mood-emoji">{m.emoji}</span>
+                  <h4 className="mood-title">{m.title}</h4>
+                  <p className="mood-desc">{m.description}</p>
+                </button>
+
+                {selectedMood?.id === m.id && (
+                  <div className="mood-response-box mobile-inline-detail">
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
+                      <span className="mood-response-badge">Orientación Inmediata</span>
+                      <h4 className="mood-response-title">
+                        {m.emoji} {m.title}: Estamos contigo
+                      </h4>
+                    </div>
+                    <p className="mood-response-message">{m.advice}</p>
+
+                    <h5 style={{ color: 'var(--rosado-fucsia)', fontSize: '1.05rem', marginBottom: '0.65rem', fontWeight: 800 }}>
+                      💡 3 pequeños pasos para reconfortarte ahora:
+                    </h5>
+                    <div className="mood-tips-list">
+                      {m.tips.map((tip, idx) => (
+                        <div key={idx} className="mood-tip-item">
+                          <strong>{tip.title}</strong>
+                          <span>{tip.text}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
             ))}
           </div>
 
           {selectedMood && (
-            <div className="mood-response-box" ref={moodResponseRef}>
+            <div className="mood-response-box desktop-only-detail">
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem' }}>
                 <span className="mood-response-badge">Orientación Inmediata</span>
                 <h4 className="mood-response-title">

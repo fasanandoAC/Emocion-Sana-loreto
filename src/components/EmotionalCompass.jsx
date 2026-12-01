@@ -1,14 +1,7 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState } from 'react';
 
 export default function EmotionalCompass() {
   const [activeEmotion, setActiveEmotion] = useState(null);
-  const detailRef = useRef(null);
-
-  useEffect(() => {
-    if (activeEmotion && detailRef.current) {
-      detailRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }, [activeEmotion]);
 
   const emotionsList = [
     {
@@ -127,21 +120,69 @@ export default function EmotionalCompass() {
       {/* Cuadrícula de opciones emocionales */}
       <div className="emotions-compass-grid">
         {emotionsList.map((emo) => (
-          <button
-            key={emo.id}
-            className={`emotion-compass-card ${activeEmotion?.id === emo.id ? 'active' : ''}`}
-            onClick={() => setActiveEmotion(emo)}
-          >
-            <span className="compass-emoji">{emo.emoji}</span>
-            <span className="compass-name">{emo.name}</span>
-            <span className="compass-tag">{emo.tag}</span>
-          </button>
+          <div key={emo.id} className="emotion-card-wrapper">
+            <button
+              className={`emotion-compass-card ${activeEmotion?.id === emo.id ? 'active' : ''}`}
+              onClick={() => setActiveEmotion(activeEmotion?.id === emo.id ? null : emo)}
+            >
+              <span className="compass-emoji">{emo.emoji}</span>
+              <span className="compass-name">{emo.name}</span>
+              <span className="compass-tag">{emo.tag}</span>
+            </button>
+
+            {activeEmotion?.id === emo.id && (
+              <div className="emotion-detail-card mobile-inline-detail">
+                <div className="detail-header-row">
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.9rem' }}>
+                    <span style={{ fontSize: '2.2rem' }}>{emo.emoji}</span>
+                    <div>
+                      <h3 style={{ fontSize: '1.35rem', color: 'var(--texto-principal)', margin: 0 }}>
+                        {emo.name}
+                      </h3>
+                      <span className="section-tag" style={{ marginTop: '0.25rem', fontSize: '0.75rem', padding: '0.2rem 0.7rem' }}>
+                        {emo.tag}
+                      </span>
+                    </div>
+                  </div>
+                  <button
+                    onClick={() => setActiveEmotion(null)}
+                    className="btn-secondary"
+                    style={{ padding: '0.35rem 0.85rem', fontSize: '0.8rem' }}
+                  >
+                    ✕ Cerrar
+                  </button>
+                </div>
+
+                <div className="detail-body-grid">
+                  <div className="detail-item-box">
+                    <h4>🔍 ¿Qué significa?</h4>
+                    <p>{emo.meaning}</p>
+                  </div>
+
+                  <div className="detail-item-box">
+                    <h4>🧠 ¿Por qué la sientes?</h4>
+                    <p>{emo.reason}</p>
+                  </div>
+
+                  <div className="detail-item-box highlight-box">
+                    <h4>💬 Mensaje para ti</h4>
+                    <p style={{ fontStyle: 'italic', fontWeight: 600 }}>{emo.bodyMessage}</p>
+                  </div>
+
+                  <div className="detail-item-box action-box">
+                    <h4>✨ Micro-acción de alivio</h4>
+                    <p>{emo.microAction}</p>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
         ))}
       </div>
 
-      {/* Detalle interactivo de la emoción seleccionada */}
+      {/* Detalle interactivo de la emoción seleccionada (escritorio) */}
       {activeEmotion ? (
-        <div className="emotion-detail-card" ref={detailRef}>
+        <div className="emotion-detail-card desktop-only-detail">
           <div className="detail-header-row">
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.9rem' }}>
               <span style={{ fontSize: '2.8rem' }}>{activeEmotion.emoji}</span>

@@ -1249,6 +1249,19 @@
   color: var(--texto-secundario);
 }
 
+.mobile-inline-detail {
+  display: none;
+}
+
+.desktop-only-detail {
+  display: block;
+}
+
+.emotion-card-wrapper,
+.mood-card-wrapper {
+  display: contents;
+}
+
 .mood-response-box {
   scroll-margin-top: 85px;
   background: rgba(255, 255, 255, 0.95);
@@ -3628,6 +3641,22 @@
   .artworks-gallery-grid {
     grid-template-columns: 1fr;
     gap: 1.25rem;
+  }
+
+  /* Detalle inline debajo de cada tarjeta en móvil */
+  .mobile-inline-detail {
+    display: block;
+    margin-top: 0.65rem;
+    margin-bottom: 0.4rem;
+  }
+  .desktop-only-detail {
+    display: none;
+  }
+  .emotion-card-wrapper,
+  .mood-card-wrapper {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
   }
 
   /* Brújula de Emociones */
