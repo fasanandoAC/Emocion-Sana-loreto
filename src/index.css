@@ -41,6 +41,120 @@
   --shadow-glow: 0 0 30px rgba(244, 114, 182, 0.3), 0 0 50px rgba(216, 180, 254, 0.35);
 }
 
+/* TEMA OCÉANO & CIELO */
+[data-theme='oceano'] {
+  --lila-muy-claro: #f0f9ff;
+  --lila-fondo: #e0f2fe;
+  --lila-claro: #bae6fd;
+  --lila-suave: #7dd3fc;
+  --lila-medio: #38bdf8;
+  --lila-acento: #0ea5e9;
+  --lila-vibrante: #0284c7;
+  --lila-profundo: #0369a1;
+  --lila-oscuro: #075985;
+  --lila-texto: #0c4a6e;
+
+  --rosado-muy-claro: #ecfeff;
+  --rosado-fondo: #cffafe;
+  --rosado-pastel: #a5f3fc;
+  --rosado-claro: #67e8f9;
+  --rosado-suave: #22d3ee;
+  --rosado-vibrante: #06b6d4;
+  --rosado-fucsia: #0891b2;
+  --rosado-profundo: #155e75;
+
+  --texto-principal: #0c4a6e;
+  --texto-secundario: #0369a1;
+  --texto-suave: #0e7490;
+  --texto-apagado: #0284c7;
+}
+
+/* TEMA SELVA VIVA */
+[data-theme='selva'] {
+  --lila-muy-claro: #ecfdf5;
+  --lila-fondo: #d1fae5;
+  --lila-claro: #a7f3d0;
+  --lila-suave: #6ee7b7;
+  --lila-medio: #34d399;
+  --lila-acento: #10b981;
+  --lila-vibrante: #059669;
+  --lila-profundo: #047857;
+  --lila-oscuro: #065f46;
+  --lila-texto: #064e3b;
+
+  --rosado-muy-claro: #f0fdf4;
+  --rosado-fondo: #dcfce7;
+  --rosado-pastel: #bbf7d0;
+  --rosado-claro: #86efac;
+  --rosado-suave: #4ade80;
+  --rosado-vibrante: #16a34a;
+  --rosado-fucsia: #15803d;
+  --rosado-profundo: #166534;
+
+  --texto-principal: #064e3b;
+  --texto-secundario: #047857;
+  --texto-suave: #065f46;
+  --texto-apagado: #059669;
+}
+
+/* TEMA ATARDECER CÁLIDO */
+[data-theme='atardecer'] {
+  --lila-muy-claro: #fff7ed;
+  --lila-fondo: #ffedd5;
+  --lila-claro: #fed7aa;
+  --lila-suave: #fdba74;
+  --lila-medio: #fb923c;
+  --lila-acento: #f97316;
+  --lila-vibrante: #ea580c;
+  --lila-profundo: #c2410c;
+  --lila-oscuro: #9a3412;
+  --lila-texto: #7c2d12;
+
+  --rosado-muy-claro: #fff1f2;
+  --rosado-fondo: #ffe4e6;
+  --rosado-pastel: #fecdd3;
+  --rosado-claro: #fda4af;
+  --rosado-suave: #fb7185;
+  --rosado-vibrante: #f43f5e;
+  --rosado-fucsia: #e11d48;
+  --rosado-profundo: #9f1239;
+
+  --texto-principal: #7c2d12;
+  --texto-secundario: #9a3412;
+  --texto-suave: #be123c;
+  --texto-apagado: #c2410c;
+}
+
+/* TEMA NOCHE SERENA */
+[data-theme='noche'] {
+  --lila-muy-claro: #2e1065;
+  --lila-fondo: #1e1b4b;
+  --lila-claro: #312e81;
+  --lila-suave: #4c1d95;
+  --lila-medio: #7c3aed;
+  --lila-acento: #a78bfa;
+  --lila-vibrante: #c084fc;
+  --lila-profundo: #ddd6fe;
+  --lila-oscuro: #ede9fe;
+  --lila-texto: #f5f3ff;
+
+  --rosado-muy-claro: #4c0519;
+  --rosado-fondo: #3b0764;
+  --rosado-pastel: #581c87;
+  --rosado-claro: #831843;
+  --rosado-suave: #f472b6;
+  --rosado-vibrante: #ec4899;
+  --rosado-fucsia: #f9a8d4;
+  --rosado-profundo: #fbcfe8;
+
+  --texto-principal: #f5f3ff;
+  --texto-secundario: #ddd6fe;
+  --texto-suave: #fbcfe8;
+  --texto-apagado: #c4b5fd;
+  --card-bg: rgba(30, 27, 75, 0.9);
+  --card-bg-subtle: rgba(46, 16, 101, 0.92);
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
