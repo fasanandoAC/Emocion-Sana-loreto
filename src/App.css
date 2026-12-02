@@ -634,6 +634,21 @@
   max-width: 1240px;
   margin: 0 auto;
   text-align: center;
+  border-radius: 32px;
+  overflow: hidden;
+}
+
+.hero-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.72) 55%, rgba(255, 255, 255, 0.45) 100%),
+    url('./assets/salud-mental-fondo.jpg') right center / cover no-repeat;
+  opacity: 0.35;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 32px;
 }
 
 .hero-pill-badge {
