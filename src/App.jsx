@@ -93,6 +93,8 @@ export default function App() {
     { href: '#consejos', label: 'Consejos', icon: '💡' },
     { href: '#consecuencias', label: 'Consciencia', icon: '⚠️' },
     { href: '#biblioteca', label: 'Biblioteca', icon: '📚' },
+    { href: '#pilares', label: 'Jóvenes', icon: '🌟', colorClass: 'menu-item-jovenes' },
+    { href: '#pilares', label: 'Adultos', icon: '🌿', colorClass: 'menu-item-adultos' },
     { href: '#creadoras', label: 'Creadoras', icon: '👭' },
     { href: '#ayuda', label: 'Ayuda', icon: '🆘' },
   ];
@@ -408,9 +410,9 @@ Claves para cuidarte:
             <div className="site-menu-grid">
               {navSections.map((item) => (
                 <a 
-                  key={item.href} 
+                  key={`${item.href}-${item.label}`} 
                   href={item.href}
-                  className="site-menu-item"
+                  className={`site-menu-item ${item.colorClass || ''}`}
                   onClick={() => setIsMenuOpen(false)}
                 >
                   <span className="site-item-icon">{item.icon}</span>
