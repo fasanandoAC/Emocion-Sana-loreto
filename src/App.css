@@ -634,21 +634,41 @@
   max-width: 1240px;
   margin: 0 auto;
   text-align: center;
-  border-radius: 32px;
-  overflow: hidden;
 }
 
-.hero-section::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(90deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.72) 55%, rgba(255, 255, 255, 0.45) 100%),
-    url('./assets/salud-mental-fondo.jpg') right center / cover no-repeat;
-  opacity: 0.35;
-  z-index: -1;
-  pointer-events: none;
-  border-radius: 32px;
+.hero-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.2rem;
+  max-width: 1080px;
+  margin: 0.5rem auto 2.2rem;
+  text-align: left;
+}
+
+.hero-title-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.hero-title-row .hero-subtitle {
+  margin: 0;
+  padding: 0;
+}
+
+.hero-title-side-img {
+  flex-shrink: 0;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 3px solid rgba(255, 255, 255, 0.92);
+  box-shadow: var(--shadow-lg);
+}
+
+.hero-title-side-img img {
+  width: 280px;
+  height: 190px;
+  object-fit: cover;
+  display: block;
 }
 
 .hero-pill-badge {
@@ -3472,6 +3492,17 @@
   /* Hero Section */
   .hero-section {
     padding: 2.2rem 0.85rem 1.8rem;
+  }
+  .hero-title-row {
+    flex-direction: column;
+    text-align: center;
+    gap: 1.2rem;
+    margin-bottom: 1.6rem;
+  }
+  .hero-title-side-img img {
+    width: 100%;
+    max-width: 300px;
+    height: 170px;
   }
   .hero-pill-badge {
     font-size: 0.78rem;

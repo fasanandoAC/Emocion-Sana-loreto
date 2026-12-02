@@ -14,6 +14,7 @@ import SoundBar from './components/SoundBar';
 import { playZenBell, playClickSound } from './utils/audio';
 import imgCieloEstrellado from './assets/cielo-estrellado.jpg';
 import imgAtardecerRioAmazonas from './assets/atardecer-rio-amazonas.jpg';
+import imgSaludMentalFondo from './assets/salud-mental-fondo.jpg';
 
 export default function App() {
   // Estado para el menú con todas las secciones (reemplaza la barra en cabecera)
@@ -480,15 +481,21 @@ Claves para cuidarte:
           </span>
         </div>
 
-        {/* TITULO REQUERIDO */}
-        <h1 className="hero-title">
-          emocion sana loreto
-        </h1>
+        {/* TITULO Y SUBTITULO CON IMAGEN AL LADO */}
+        <div className="hero-title-row">
+          <div className="hero-title-text">
+            <h1 className="hero-title">
+              emocion sana loreto
+            </h1>
 
-        {/* SUBTITULO REQUERIDO */}
-        <p className="hero-subtitle">
-          salud mental y emocional entre los jovenes , aolescentes y adultos
-        </p>
+            <p className="hero-subtitle">
+              salud mental y emocional entre los jovenes , aolescentes y adultos
+            </p>
+          </div>
+          <div className="hero-title-side-img">
+            <img src={imgSaludMentalFondo} alt="Salud mental y emocional" />
+          </div>
+        </div>
 
         {/* BANNER VISUAL CON IMAGEN TEMATICA Y FRASE MOTIVADORA */}
         <div className="hero-banner-visual">
