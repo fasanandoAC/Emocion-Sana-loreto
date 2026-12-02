@@ -20,24 +20,6 @@ export default function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuWrapperRef = useRef(null);
 
-  // Estado para el tema de color personalizable desde el Menú
-  const [activeTheme, setActiveTheme] = useState(() => {
-    const saved = localStorage.getItem('emocion_sana_theme');
-    return saved && saved !== 'noche' ? saved : 'lila';
-  });
-
-  useEffect(() => {
-    document.documentElement.setAttribute('data-theme', activeTheme);
-    localStorage.setItem('emocion_sana_theme', activeTheme);
-  }, [activeTheme]);
-
-  const themeOptions = [
-    { id: 'lila', label: 'Lila & Rosado', icon: '🌸', swatch: 'linear-gradient(135deg, #d8b4fe, #f472b6)' },
-    { id: 'oceano', label: 'Océano', icon: '🌊', swatch: 'linear-gradient(135deg, #7dd3fc, #0284c7)' },
-    { id: 'selva', label: 'Selva Viva', icon: '🌿', swatch: 'linear-gradient(135deg, #6ee7b7, #059669)' },
-    { id: 'atardecer', label: 'Atardecer', icon: '🍑', swatch: 'linear-gradient(135deg, #fdba74, #f43f5e)' },
-  ];
-
   // Estado para el semáforo / selector de emociones
   const [selectedMood, setSelectedMood] = useState(null);
 
@@ -426,35 +408,15 @@ Claves para cuidarte:
             <div className="site-menu-grid">
               {navSections.map((item) => (
                 <a 
-                  key={`${item.href}-${item.label}`} 
+                  key={item.href} 
                   href={item.href}
-                  className={`site-menu-item ${item.colorClass || ''}`}
+                  className="site-menu-item"
                   onClick={() => setIsMenuOpen(false)}
                 >
                   <span className="site-item-icon">{item.icon}</span>
                   <span className="site-item-text">{item.label}</span>
                 </a>
               ))}
-            </div>
-            <div className="site-menu-themes">
-              <span className="site-menu-themes-title">🎨 Elige tu estilo de color</span>
-              <div className="site-theme-pills">
-                {themeOptions.map((theme) => (
-                  <button
-                    key={theme.id}
-                    type="button"
-                    className={`site-theme-pill ${activeTheme === theme.id ? 'active' : ''}`}
-                    onClick={() => {
-                      playClickSound();
-                      setActiveTheme(theme.id);
-                    }}
-                  >
-                    <span className="theme-swatch-dot" style={{ background: theme.swatch }} />
-                    <span>{theme.icon}</span>
-                    <span>{theme.label}</span>
-                  </button>
-                ))}
-              </div>
             </div>
             <div className="site-menu-footer">
               <div className="site-menu-mobile-actions">
