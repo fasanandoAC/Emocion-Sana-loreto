@@ -164,44 +164,6 @@
     linear-gradient(180deg, #fff7ed 0%, #ffedd5 45%, #fff1f2 80%, #fff7ed 100%);
 }
 
-/* TEMA NOCHE SERENA */
-[data-theme='noche'] {
-  --lila-muy-claro: #2e1065;
-  --lila-fondo: #1e1b4b;
-  --lila-claro: #312e81;
-  --lila-suave: #4c1d95;
-  --lila-medio: #7c3aed;
-  --lila-acento: #a78bfa;
-  --lila-vibrante: #c084fc;
-  --lila-profundo: #ddd6fe;
-  --lila-oscuro: #ede9fe;
-  --lila-texto: #f5f3ff;
-
-  --rosado-muy-claro: #4c0519;
-  --rosado-fondo: #3b0764;
-  --rosado-pastel: #581c87;
-  --rosado-claro: #831843;
-  --rosado-suave: #f472b6;
-  --rosado-vibrante: #ec4899;
-  --rosado-fucsia: #f9a8d4;
-  --rosado-profundo: #fbcfe8;
-
-  --texto-principal: #f5f3ff;
-  --texto-secundario: #ddd6fe;
-  --texto-suave: #fbcfe8;
-  --texto-apagado: #c4b5fd;
-  --card-bg: rgba(30, 27, 75, 0.9);
-  --card-bg-subtle: rgba(46, 16, 101, 0.92);
-  --navbar-bg: rgba(23, 20, 58, 0.96);
-  --footer-bg: #17143a;
-  --surface-glass: rgba(30, 27, 75, 0.98);
-  --gradient-title: linear-gradient(135deg, #e9d5ff 0%, #c084fc 45%, #f472b6 100%);
-  --page-bg:
-    radial-gradient(circle at 15% 15%, rgba(124, 58, 237, 0.28) 0%, transparent 45%),
-    radial-gradient(circle at 85% 20%, rgba(236, 72, 153, 0.22) 0%, transparent 45%),
-    linear-gradient(180deg, #0f0d26 0%, #1e1b4b 45%, #2e1065 80%, #0f0d26 100%);
-}
-
 * {
   box-sizing: border-box;
   margin: 0;

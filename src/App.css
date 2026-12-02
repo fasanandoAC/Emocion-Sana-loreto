@@ -522,30 +522,6 @@
   transform: translateY(-1px);
 }
 
-.site-menu-item.menu-item-jovenes {
-  background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
-  border-color: #38bdf8;
-  color: #0369a1;
-}
-
-.site-menu-item.menu-item-jovenes:hover {
-  background: linear-gradient(135deg, #bae6fd 0%, #7dd3fc 100%);
-  border-color: #0284c7;
-  color: #0c4a6e;
-}
-
-.site-menu-item.menu-item-adultos {
-  background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
-  border-color: #34d399;
-  color: #047857;
-}
-
-.site-menu-item.menu-item-adultos:hover {
-  background: linear-gradient(135deg, #a7f3d0 0%, #6ee7b7 100%);
-  border-color: #10b981;
-  color: #064e3b;
-}
-
 .site-item-icon {
   font-size: 1.15rem;
   flex-shrink: 0;

@@ -22,7 +22,8 @@ export default function App() {
 
   // Estado para el tema de color personalizable desde el Menú
   const [activeTheme, setActiveTheme] = useState(() => {
-    return localStorage.getItem('emocion_sana_theme') || 'lila';
+    const saved = localStorage.getItem('emocion_sana_theme');
+    return saved && saved !== 'noche' ? saved : 'lila';
   });
 
   useEffect(() => {
@@ -35,7 +36,6 @@ export default function App() {
     { id: 'oceano', label: 'Océano', icon: '🌊', swatch: 'linear-gradient(135deg, #7dd3fc, #0284c7)' },
     { id: 'selva', label: 'Selva Viva', icon: '🌿', swatch: 'linear-gradient(135deg, #6ee7b7, #059669)' },
     { id: 'atardecer', label: 'Atardecer', icon: '🍑', swatch: 'linear-gradient(135deg, #fdba74, #f43f5e)' },
-    { id: 'noche', label: 'Noche Serena', icon: '🌙', swatch: 'linear-gradient(135deg, #4c1d95, #db2777)' },
   ];
 
   // Estado para el semáforo / selector de emociones
@@ -111,8 +111,6 @@ export default function App() {
     { href: '#consejos', label: 'Consejos', icon: '💡' },
     { href: '#consecuencias', label: 'Consciencia', icon: '⚠️' },
     { href: '#biblioteca', label: 'Biblioteca', icon: '📚' },
-    { href: '#pilares', label: 'Jóvenes', icon: '🌟', colorClass: 'menu-item-jovenes' },
-    { href: '#pilares', label: 'Adultos', icon: '🌿', colorClass: 'menu-item-adultos' },
     { href: '#creadoras', label: 'Creadoras', icon: '👭' },
     { href: '#ayuda', label: 'Ayuda', icon: '🆘' },
   ];
