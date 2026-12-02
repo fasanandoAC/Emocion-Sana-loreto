@@ -12,6 +12,18 @@
   color: var(--texto-principal);
 }
 
+/* Fondo sutil temático sobre salud mental y emocional */
+.app-container::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.08;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke='%239333ea' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M45 55c-8-10-22-4-22 8 0 12 22 24 22 24s22-12 22-24c0-12-14-18-22-8z'/%3E%3Ccircle cx='135' cy='45' r='16'/%3E%3Cpath d='M127 45c2-5 6-7 8-7s6 2 8 7M135 37v16'/%3E%3Cpath d='M80 135c6-12 24-12 30 0-8 10-22 10-30 0z'/%3E%3Cpath d='M95 123c0 8 0 18 0 22'/%3E%3Cpath d='M25 135q10-8 20 0t20 0'/%3E%3Cpath d='M135 125l3 8 8 3-8 3-3 8-3-8-8-3 8-3z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
 /* Luces suaves difusas de fondo en lila claro y rosado */
 .bg-glow-orb {
   position: absolute;
